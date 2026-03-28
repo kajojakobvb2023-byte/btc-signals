@@ -1,0 +1,24 @@
+name: BTC Signal Scanner
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # Every 5 minutes
+  workflow_dispatch:          # Manual trigger
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install ccxt requests numpy pandas
+
+      - name: Run signal scanner
+        run: python scan_once.py
+        env:
+          NTFY_TOPIC: btc-signal-seddik
