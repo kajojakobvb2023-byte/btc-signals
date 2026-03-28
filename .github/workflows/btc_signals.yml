@@ -10,10 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Install
         run: pip install ccxt requests numpy pandas
+
+      - name: Debug
+        run: |
+          echo "=== Files ==="
+          ls -la
+          echo "=== Python version ==="
+          python --version
+
       - name: Scan
         run: python scan_once.py
+        continue-on-error: true
